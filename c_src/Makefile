@@ -97,11 +97,11 @@ endif
 CFLAGS += -I"$(ERTS_INCLUDE_DIR)" -I"$(ERL_INTERFACE_INCLUDE_DIR)"
 CXXFLAGS += -I"$(ERTS_INCLUDE_DIR)" -I"$(ERL_INTERFACE_INCLUDE_DIR)"
 
-LDLIBS += -L"$(ERL_INTERFACE_LIB_DIR)" -lerl_interface -lei
+LDLIBS += -L"$(ERL_INTERFACE_LIB_DIR)" -lei
 
 # Dependencies.
 
-ALL_DEPS_OUTPUT ?= 
+ALL_DEPS_OUTPUT ?=
 
 # Verbosity.
 
@@ -188,7 +188,7 @@ $(C_SRC_ENV):
 			\"ERL_INTERFACE_LIB_DIR ?= ~s~n\", \
 			[code:root_dir(), erlang:system_info(version), \
 			code:lib_dir(erl_interface, include), \
-			code:lib_dir(erl_interface, lib)])), \
+			code:lib_dir(ei, lib)])), \
 		halt()."
 
 distclean:: distclean-deps distclean-env

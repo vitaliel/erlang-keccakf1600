@@ -42,3 +42,6 @@ docker-test::
 	$(gen_verbose) docker run \
 		-v "$(shell pwd)":"/build/keccakf1600" "docker-otp-${DOCKER_OTP_VERSION}" \
 		sh -c 'cd keccakf1600 && make tests'
+
+beam-cache-restore-test::
+	# it complains task is not found: Override to avoid restoring beam cache in docker tests
